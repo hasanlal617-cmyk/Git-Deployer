@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cyber Air Hockey</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="startScreen" class="screen active">
+    <h1>CYBER AIR HOCKEY</h1>
+
+    <select id="difficulty">
+        <option value="0.03">Easy</option>
+        <option value="0.05" selected>Medium</option>
+        <option value="0.08">Hard</option>
+    </select>
+
+    <button id="startBtn">START GAME</button>
+</div>
+
+<div id="gameContainer">
+
+    <div class="panel left">
+        <h3>YOU</h3>
+        <div id="playerScore">0</div>
+
+        <div class="stats">
+            <span>Goals</span>
+            <span id="playerGoals">0</span>
+        </div>
+
+        <div class="stats">
+            <span>Hits</span>
+            <span id="playerHits">0</span>
+        </div>
+    </div>
+
+    <canvas id="game"></canvas>
+
+    <div class="panel right">
+        <h3>CPU</h3>
+        <div id="cpuScore">0</div>
+
+        <div class="stats">
+            <span>Goals</span>
+            <span id="cpuGoals">0</span>
+        </div>
+
+        <div class="stats">
+            <span>Hits</span>
+            <span id="cpuHits">0</span>
+        </div>
+    </div>
+
+</div>
+
+<div id="pauseOverlay" class="overlay">
+    <h1>PAUSED</h1>
+</div>
+
+<div id="gameOver" class="screen">
+    <h1 id="winnerText"></h1>
+    <button onclick="location.reload()">PLAY AGAIN</button>
+</div>
+
+<audio id="hitSound" src="assets/hit.mp3"></audio>
+<audio id="goalSound" src="assets/goal.mp3"></audio>
+<audio id="winSound" src="assets/win.mp3"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
